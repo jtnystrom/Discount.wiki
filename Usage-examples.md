@@ -32,3 +32,25 @@ Additional help:
 `discount.sh --help`
 
 `discount.sh stats --help`
+
+## Create a k-mer index
+
+Command:
+
+`discount.sh -k 35 10M.fasta store -o 10M_35`
+
+K-mer indexes are stored as parquet files, in this case creating a directory called 10M_35. The number of partitions (files) may be controlled using the `-p` flag. By default, 200 partitions are used. A good rule of thumb is to aim for 64-128 MB per file for large datasets.
+The statistics from the stats command above will be displayed when creating an index. It is also possible to display statistics for an existing index manually:
+
+`discount.sh -i 10M_35 stats`
+
+Here 10M_35 is the name of the directory that was created by the previous command.
+
+Additional help:
+
+`discount.sh --help`
+
+`discount.sh store --help`
+
+
+
