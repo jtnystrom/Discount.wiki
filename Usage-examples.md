@@ -7,6 +7,8 @@ implicit val sp = spark
 import com.jnpersson.discount.spark._
 ```
 
+It may be helpful to also view the [API docs](https://jtnystrom.github.io/Discount/com/jnpersson/discount/index.html) while reading the examples below.
+
 
 ## K-mer statistics from a sequence file
 
