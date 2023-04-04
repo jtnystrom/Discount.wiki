@@ -1,6 +1,6 @@
 Below are usage examples for both command line and the Scala API.
 
-Note that for the Spark shell, the following sequence is always necessary to set up the environment:
+Note that for the Spark shell, the following sequence should be used to set up the environment:
 
 ```scala
 implicit val sp = spark
