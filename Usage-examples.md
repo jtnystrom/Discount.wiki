@@ -1,3 +1,13 @@
+Below are usage examples for both command line and the Scala API.
+
+Note that for the Spark shell, the following sequence is always necessary to set up the environment:
+
+```scala
+implicit val sp = spark
+import com.jnpersson.discount.spark._
+```
+
+
 ## K-mer statistics from a sequence file
 
 Command:
@@ -33,6 +43,18 @@ Additional help:
 
 `discount.sh stats --help`
 
+### Scala
+
+```scala
+Discount(35).index("10M.fasta").showStats()
+```
+
+To save the stats to a file:
+
+```scala
+Discount(35).index("10M.fasta").showStats(Some("10M_stats.txt"))
+```
+
 ## Create a k-mer index
 
 Command:
@@ -51,6 +73,20 @@ Additional help:
 `discount.sh --help`
 
 `discount.sh store --help`
+
+### Scala
+
+```scala
+Discount(k=35).index("10M.fasta").write("10M_35")
+```
+
+Stats:
+
+```scala
+Index.read("10M_35").showStats()
+```
+
+
 
 
 
