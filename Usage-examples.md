@@ -88,7 +88,49 @@ Stats:
 Index.read("10M_35").showStats()
 ```
 
+## Export counted k-mers
 
+Command:
 
+`discount -k 35 10M.fasta count -o counted_kmers`
+
+Or, if exporting from a k-mer index in the directory 10M_35:
+
+`discount -i 10M_35 -o counted_kmers`
+
+Example output (in a number of fasta files corresponding to the number of partitions):
+
+```
+>1
+GCCAGGCTAAACGGGAAATATCTTATTTTCACCAC
+>1
+CCAGGCTAAACGGGAAATATCTTATTTTCACCACT
+>2
+TACCGATATACTCTACAAGAGAATGCCAGGCTAAA
+>2
+ACCGATATACTCTACAAGAGAATGCCAGGCTAAAA
+>2
+CCGATATACTCTACAAGAGAATGCCAGGCTAAAAG
+>2
+CGATATACTCTACAAGAGAATGCCAGGCTAAAAGC
+```
+
+### Scala
+
+```scala
+Discount(k=35).index("10M.fasta").counted().writeFasta("counted_kmers")
+```
+
+Or, from an index:
+
+```scala
+Index.read("10M_35").counted().writeFasta("counted_kmers")
+```
+
+Additional help:
+
+`discount.sh --help`
+
+`discount.sh count --help`
 
 
