@@ -96,7 +96,7 @@ Command:
 
 Or, if exporting from a k-mer index in the directory 10M_35:
 
-`discount -i 10M_35 -o counted_kmers`
+`discount -i 10M_35 count -o counted_kmers`
 
 Example output (in a number of fasta files corresponding to the number of partitions):
 
