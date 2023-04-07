@@ -82,6 +82,8 @@ Additional help:
 Discount(k=35).index("10M.fasta").write("10M_35")
 ```
 
+If the index is only to be used for a temporary session, and doesn't need to be stored permanently, then the final `write(...)` can be omitted and the index can be used as it is.
+
 Stats:
 
 ```scala
