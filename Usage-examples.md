@@ -1,4 +1,4 @@
-Below are usage examples for both command line and the Scala API.
+Below are usage examples for both command line (`discount.sh`) and the Scala API. The Scala API can be used from the spark shell, from Zeppelin notebooks, or from your own applications and scripts.
 
 Note that for the Spark shell, the following sequence should be used to set up the environment:
 
