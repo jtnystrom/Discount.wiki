@@ -135,4 +135,54 @@ Additional help:
 
 `discount.sh count --help`
 
+## Combine two indexes (intersection, union, subtraction)
+
+For indexes to be combined, they have to be compatible (share the same values of k and m, and the same minimizer ordering).
+Suppose that an index 10M_35 has been created as in the example above. Then a compatible index can be created using:
+
+`discount.sh  10M_2.fasta store -c 10M_35 -o 10M_35_2`
+
+Here the index settings will be copied from the index that already exists at the path `10M_35`, and the new file 10M_2.fasta will be stored in a new index at the path `10M_35_2`.
+
+Now that the indexes are compatible (this is verified when necessary by Discount), they can be combined, for example by intersection:
+
+`discount.sh -i 10M_35 intersect -i 10M_35_2 -r max  -o 35_int`
+
+This stores the new index at the path `35_int`. It can now be used as an input to other commands, like `stats` and `count` above.
+
+### Scala
+
+To write the indexes and their intersection to disk, as the command-line interface does:
+
+```scala
+val d = Discount(k=35)
+val i1 = d.index("10M.fasta")
+i1.write("10M_35")
+val i2 = i1.newCompatible(d, "10M_2.fasta")
+i2.write("10M_35_2")
+val i3 = i1.intersectMax(i2)
+i3.write("35_int")
+```
+
+Or, equivalently but for pre-existing indexes:
+```scala
+val d = Discount(k=35)
+val i1 = Index.read("10M_35")
+val i2 = Index.read("10M_35_2")
+val i3 = i1.intersectMax(i2)
+i3.write("35_int")
+```
+
+Or, to operate on the indexes as temporary Spark RDDs:
+
+```scala
+val d = Discount(k=35)
+val i1 = d.index("10M.fasta")
+val i2 = i1.newCompatible(d, "10M_2.fasta")
+i1.intersectMax(i2).showStats()
+```
+
+Spark RDDs are computed purely in-memory when possible, and spilled to disk when they get too large. In either case they are much more efficient than writing and reading indexes (which uses parquet) when the index only needs to be used once.
+
+
 
