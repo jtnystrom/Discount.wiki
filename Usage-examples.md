@@ -1,10 +1,15 @@
 Below are usage examples for both command line (`discount.sh`) and the Scala API. The Scala API can be used from the Spark shell, from Zeppelin notebooks, or from your own applications and scripts.
 
-Note that for the Spark shell, the following sequence should be used to set up the environment:
+The following sequence should be used to set up the environment (included in `shell/spark-shell.scala`). It is automatically included if running `discount-shell.sh`.
 
 ```scala
 implicit val sp = spark
+
+import com.jnpersson.kmers._
+import com.jnpersson.kmers.minimizer._
+import com.jnpersson.discount._
 import com.jnpersson.discount.spark._
+import com.jnpersson.discount.bucket._
 ```
 
 It may be helpful to also view the [API docs](https://jtnystrom.github.io/Discount/com/jnpersson/discount/index.html) while reading the examples below.
