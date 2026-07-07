@@ -57,6 +57,32 @@ To save the stats to a file:
 Discount(35).index("10M.fasta").showStats(Some("10M_stats.txt"))
 ```
 
+## Super-mers with k-mer counts
+
+Command:
+
+`discount.sh -k 35 10M.fasta count -s -o outLoc`
+
+The output will be generated as a number of FASTA files in the directory outLoc_sm.
+
+Example output:
+
+```
+>discount CTCGTTATTA 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+CTACAAGCAACCCGATTATTATCTGAGAAATCTTCCTTTGACAGACTCGTTATTAGCCGTATCTAACGATAAGATAGCTAACGCATATTTC
+>discount CTCGTTATTA 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 1 1 1 1
+GACAAAGAGATAATACATCTTTTCTACAAAAGCGAATGCTTCGGTCTCGTTATTAACTGGCTCGACCGTAAGATGG
+>discount CTCGTTATTA 1 1 1 1 1 1 1 1 1 1 1 1 1
+```
+
+Each sequence is a super-mer. Sequences like CTCGTTATTA are the minimizer that the super-mer was sent to, and integers following that word are the abundances of each k-mer in the super-mer.
+
+### Scala
+
+```scala
+Discount(k=35).index("10M.fasta").counted().supermersWithTagsReadable(true).show()
+```
+
 ## Create a k-mer index
 
 Command:
